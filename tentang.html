@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Website - Fakta atau Mitos</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #FFE4E9;
+    }
+    .container-tentang {
+      max-width: 900px;
+      margin: 3rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .image-frame {
+      flex: 1 1 300px;
+      background-color: #FFB6C1;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .image-frame img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .content-tentang {
+      flex: 1 1 400px;
+    }
+    .content-tentang h1 {
+      color: #D946A6;
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .content-tentang p {
+      color: #333;
+      line-height: 1.6;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .disusun-oleh {
+      margin-top: 2rem;
+      background-color: #FFE4E9;
+      border-radius: 10px;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .disusun-oleh h3 {
+      color: #D946A6;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .btn-nav {
+      display: flex;
+      justify-content: space-between;
+      margin: 2rem auto;
+      max-width: 300px;
+    }
+    .btn-nav button {
+      background-color: #FFB6C1;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-nav button:hover {
+      background-color: #FF69B4;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-box">
+                    <img src="logo.png" alt="Logo Keperawatan Anak" class="logo-image">
+                </div>
+                <span>FAKTA ATAU MITOS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kuis.html">Kuis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Website</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentangkami.html">Tentang Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <main>
+    <div class="container-tentang">
+      <div class="image-frame">
+        <img src="family2.avif" alt="Bayi dan Orang Tua">
+      </div>
+
+      <div class="content-tentang">
+        <h1>TENTANG WEBSITE</h1>
+        <p>
+          Website <strong>Fakta atau Mitos: Perawatan Bayi Baru Lahir</strong> disusun untuk meluruskan berbagai kepercayaan dan kebiasaan yang beredar di masyarakat terkait perawatan bayi.
+        </p>
+        <p>
+          Melalui penjelasan singkat berbasis ilmu kesehatan, situs ini membantu orang tua membedakan mana yang merupakan fakta ilmiah dan mana yang hanya mitos, agar perawatan bayi dilakukan dengan cara yang aman, benar, dan sesuai anjuran tenaga kesehatan.
+        </p>
+
+  
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <button onclick="window.history.back()">Back</button>
+      <button onclick="window.location.href='tentangkami.html'">Next</button>
+    </div>
+  </main>
+
+</body>
+</html>

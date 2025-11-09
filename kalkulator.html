@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Tumbuh Kembang - Fakta atau Mitos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .calculator-page {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .calculator-title {
+            color: var(--magenta);
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .calculator-intro {
+            background: var(--light-pink);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--light-pink);
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 0.2rem rgba(255, 182, 193, 0.25);
+        }
+
+        .gender-selection {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .gender-option {
+            flex: 1;
+            padding: 15px;
+            border: 3px solid var(--light-pink);
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .gender-option:hover {
+            background: var(--light-pink);
+            transform: scale(1.05);
+        }
+
+        .gender-option.selected {
+            background: var(--primary-pink);
+            border-color: var(--dark-pink);
+            color: white;
+        }
+
+        .gender-option input[type="radio"] {
+            display: none;
+        }
+
+        .gender-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--primary-pink), var(--magenta));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(217, 70, 166, 0.4);
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--light-pink);
+            border-radius: 15px;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-status {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--magenta);
+            margin-bottom: 1rem;
+        }
+
+        .result-details {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 2px solid var(--light-pink);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-message {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .result-note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 1rem;
+            border-radius: 5px;
+            color: #856404;
+            font-size: 0.95rem;
+        }
+
+        .reference-table {
+            margin-top: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .reference-title {
+            color: var(--magenta);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .table-responsive {
+            margin-bottom: 2rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        .table th {
+            font-weight: 600;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .table td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: var(--light-pink);
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-card {
+                padding: 1.5rem;
+            }
+
+            .gender-selection {
+                flex-direction: column;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-box">
+                    <img src="logo.png" alt="Logo Keperawatan Anak" class="logo-image">
+                </div>
+                <span>FAKTA ATAU MITOS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kuis.html">Kuis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="kalkulator.html">Kalkulator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Website</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentangkami.html">Tentang Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Calculator Section -->
+    <section class="calculator-page">
+        <div class="container">
+            <div class="section-title">
+                <h2>📊 Kalkulator Tumbuh Kembang Bayi 📊</h2>
+            </div>
+
+            <div class="calculator-card">
+                <div class="calculator-intro">
+                    <p class="mb-0"><strong>Pantau pertumbuhan si kecil dengan mudah!</strong><br>
+                    Masukkan data bayi Anda untuk mengecek apakah berat dan tinggi badannya sesuai standar WHO.</p>
+                </div>
+
+                <form id="calculatorForm">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-alt"></i> Usia Bayi
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="age" min="0" max="12" placeholder="Masukkan usia" required>
+                            <span class="input-group-text">bulan</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-venus-mars"></i> Jenis Kelamin
+                        </label>
+                        <div class="gender-selection">
+                            <label class="gender-option" id="maleOption">
+                                <input type="radio" name="gender" value="male" required>
+                                <div class="gender-icon">👦</div>
+                                <div>Laki-laki</div>
+                            </label>
+                            <label class="gender-option" id="femaleOption">
+                                <input type="radio" name="gender" value="female" required>
+                                <div class="gender-icon">👧</div>
+                                <div>Perempuan</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-weight"></i> Berat Badan
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="weight" step="0.1" min="0" placeholder="Masukkan berat badan" required>
+                            <span class="input-group-text">kg</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-ruler-vertical"></i> Tinggi Badan
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="height" step="0.1" min="0" placeholder="Masukkan tinggi badan" required>
+                            <span class="input-group-text">cm</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-calculate">
+                        <i class="fas fa-calculator"></i> Cek Hasil Sekarang
+                    </button>
+                </form>
+
+                <!-- Result Container -->
+                <div id="resultContainer" class="result-container">
+                    <div class="result-header">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <div class="result-status" id="resultStatus"></div>
+                    </div>
+
+                    <div class="result-details" id="resultDetails"></div>
+                    
+                    <div class="result-message" id="resultMessage"></div>
+
+                    <div class="result-note">
+                        <strong><i class="fas fa-info-circle"></i> Catatan Penting:</strong><br>
+                        Kalkulator ini hanya memberikan perkiraan umum berdasarkan data WHO.
+                        Untuk evaluasi pertumbuhan yang lebih akurat, konsultasikan ke tenaga kesehatan.
+                    </div>
+
+                    <button class="btn-reset" onclick="resetCalculator()">
+                        <i class="fas fa-redo"></i> Hitung Lagi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reference Tables -->
+            <div class="reference-table">
+                <div class="reference-title">📋 Tabel Referensi Standar WHO</div>
+                
+                <h5 class="text-center mb-3" style="color: var(--primary-pink); font-weight: bold;">
+                    👦 Bayi Laki-laki
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Usia (bulan)</th>
+                                <th>Berat Ideal (kg)</th>
+                                <th>Tinggi Ideal (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="maleTableBody"></tbody>
+                    </table>
+                </div>
+
+                <h5 class="text-center mb-3 mt-4" style="color: var(--primary-pink); font-weight: bold;">
+                    👧 Bayi Perempuan
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Usia (bulan)</th>
+                                <th>Berat Ideal (kg)</th>
+                                <th>Tinggi Ideal (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="femaleTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; Kelompok 11 Kelas RPL Poltekkes Kemenkes Semarang</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data WHO Standards
+        const whoData = {
+            male: [
+                { age: 0, weight: "2.9 – 4.2", height: "46 – 55" },
+                { age: 1, weight: "3.9 – 5.5", height: "51 – 59" },
+                { age: 2, weight: "4.9 – 6.6", height: "55 – 63" },
+                { age: 3, weight: "5.7 – 7.5", height: "58 – 66" },
+                { age: 4, weight: "6.2 – 8.0", height: "60 – 68" },
+                { age: 5, weight: "6.7 – 8.4", height: "61 – 70" },
+                { age: 6, weight: "7.1 – 8.9", height: "63 – 72" },
+                { age: 7, weight: "7.4 – 9.3", height: "65 – 73" },
+                { age: 8, weight: "7.7 – 9.6", height: "66 – 75" },
+                { age: 9, weight: "8.0 – 9.9", height: "67 – 76" },
+                { age: 10, weight: "8.2 – 10.2", height: "68 – 77" },
+                { age: 11, weight: "8.4 – 10.4", height: "70 – 78" },
+                { age: 12, weight: "8.6 – 10.7", height: "71 – 80" }
+            ],
+            female: [
+                { age: 0, weight: "2.7 – 4.0", height: "45 – 54" },
+                { age: 1, weight: "3.5 – 5.1", height: "50 – 58" },
+                { age: 2, weight: "4.5 – 6.1", height: "54 – 61" },
+                { age: 3, weight: "5.2 – 7.0", height: "56 – 65" },
+                { age: 4, weight: "5.8 – 7.5", height: "58 – 67" },
+                { age: 5, weight: "6.1 – 7.9", height: "60 – 69" },
+                { age: 6, weight: "6.5 – 8.3", height: "61 – 71" },
+                { age: 7, weight: "6.8 – 8.7", height: "63 – 72" },
+                { age: 8, weight: "7.0 – 9.0", height: "64 – 74" },
+                { age: 9, weight: "7.3 – 9.3", height: "65 – 75" },
+                { age: 10, weight: "7.5 – 9.6", height: "66 – 76" },
+                { age: 11, weight: "7.7 – 9.8", height: "68 – 77" },
+                { age: 12, weight: "7.8 – 10.0", height: "69 – 78" }
+            ]
+        };
+
+        // Populate reference tables
+        function populateTables() {
+            const maleTable = document.getElementById('maleTableBody');
+            const femaleTable = document.getElementById('femaleTableBody');
+
+            whoData.male.forEach(data => {
+                maleTable.innerHTML += `
+                    <tr>
+                        <td>${data.age === 0 ? 'Baru lahir' : data.age}</td>
+                        <td>${data.weight}</td>
+                        <td>${data.height}</td>
+                    </tr>
+                `;
+            });
+
+            whoData.female.forEach(data => {
+                femaleTable.innerHTML += `
+                    <tr>
+                        <td>${data.age === 0 ? 'Baru lahir' : data.age}</td>
+                        <td>${data.weight}</td>
+                        <td>${data.height}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Gender selection
+        document.getElementById('maleOption').addEventListener('click', function() {
+            document.getElementById('maleOption').classList.add('selected');
+            document.getElementById('femaleOption').classList.remove('selected');
+            document.querySelector('input[value="male"]').checked = true;
+        });
+
+        document.getElementById('femaleOption').addEventListener('click', function() {
+            document.getElementById('femaleOption').classList.add('selected');
+            document.getElementById('maleOption').classList.remove('selected');
+            document.querySelector('input[value="female"]').checked = true;
+        });
+
+        // Calculate ideal weight using formula
+        function calculateIdealWeight(ageMonths) {
+            return (ageMonths / 2) + 4;
+        }
+
+        // Parse range string to get min and max values
+        function parseRange(rangeStr) {
+            const values = rangeStr.split('–').map(v => parseFloat(v.trim()));
+            return { min: values[0], max: values[1] };
+        }
+
+        // Check if value is in range
+        function isInRange(value, rangeStr) {
+            const range = parseRange(rangeStr);
+            return value >= range.min && value <= range.max;
+        }
+
+        // Form submission
+        document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+
+            if (age < 0 || age > 12) {
+                alert('Usia harus antara 0-12 bulan');
+                return;
+            }
+
+            // Get WHO data for this age and gender
+            const standardData = whoData[gender].find(d => d.age === age);
+            const idealWeight = calculateIdealWeight(age);
+
+            // Check if weight and height are in ideal range
+            const weightInRange = isInRange(weight, standardData.weight);
+            const heightInRange = isInRange(height, standardData.height);
+
+            // Determine status
+            let status, icon, message;
+            
+            if (weightInRange && heightInRange) {
+                status = "Pertumbuhan Ideal! 🎉";
+                icon = "✅";
+                message = `Berat badan bayi ${weight} kg dengan tinggi ${height} cm pada usia ${age} bulan (${gender === 'male' ? 'laki-laki' : 'perempuan'}) masih dalam rentang ideal untuk usianya menurut standar WHO. Terus pantau tumbuh kembang si kecil ya! Pastikan asupan gizinya cukup dan tidur teratur.`;
+            } else if (!weightInRange && heightInRange) {
+                status = weight < parseRange(standardData.weight).min ? "Berat Badan Kurang" : "Berat Badan Berlebih";
+                icon = "⚠️";
+                message = `Berat badan bayi ${weight} kg ${weight < parseRange(standardData.weight).min ? 'di bawah' : 'di atas'} rentang ideal untuk usia ${age} bulan, namun tinggi badan ${height} cm masih ideal. Konsultasikan dengan tenaga kesehatan untuk evaluasi lebih lanjut dan saran nutrisi yang tepat.`;
+            } else if (weightInRange && !heightInRange) {
+                status = height < parseRange(standardData.height).min ? "Tinggi Badan Kurang" : "Tinggi Badan Berlebih";
+                icon = "⚠️";
+                message = `Tinggi badan bayi ${height} cm ${height < parseRange(standardData.height).min ? 'di bawah' : 'di atas'} rentang ideal untuk usia ${age} bulan, namun berat badan ${weight} kg masih ideal. Pantau terus pertumbuhan si kecil dan konsultasikan dengan dokter.`;
+            } else {
+                status = "Perlu Perhatian Khusus";
+                icon = "⚠️";
+                message = `Berat badan ${weight} kg dan tinggi badan ${height} cm bayi ${age} bulan berada di luar rentang ideal WHO. Sangat disarankan untuk segera berkonsultasi dengan dokter anak atau ahli gizi untuk evaluasi menyeluruh dan penanganan yang tepat.`;
+            }
+
+            // Display results
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultStatus').textContent = status;
+            
+            document.getElementById('resultDetails').innerHTML = `
+                <div class="result-row">
+                    <span><strong>Usia:</strong></span>
+                    <span>${age} bulan</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Jenis Kelamin:</strong></span>
+                    <span>${gender === 'male' ? 'Laki-laki' : 'Perempuan'}</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Berat Badan:</strong></span>
+                    <span>${weight} kg</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Tinggi Badan:</strong></span>
+                    <span>${height} cm</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Berat Ideal (Rumus):</strong></span>
+                    <span>${idealWeight.toFixed(1)} kg</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Rentang Berat Ideal WHO:</strong></span>
+                    <span>${standardData.weight} kg</span>
+                </div>
+                <div class="result-row">
+                    <span><strong>Rentang Tinggi Ideal WHO:</strong></span>
+                    <span>${standardData.height} cm</span>
+                </div>
+            `;
+
+            document.getElementById('resultMessage').innerHTML = `<i class="fas fa-comment-medical"></i> ${message}`;
+
+            document.getElementById('resultContainer').classList.add('show');
+            
+            // Scroll to result
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        function resetCalculator() {
+            document.getElementById('calculatorForm').reset();
+            document.getElementById('resultContainer').classList.remove('show');
+            document.getElementById('maleOption').classList.remove('selected');
+            document.getElementById('femaleOption').classList.remove('selected');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize tables on page load
+        populateTables();
+    </script>
+</body>
+</html>

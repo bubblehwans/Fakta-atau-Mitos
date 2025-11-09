@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Fakta atau Mitos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-box">
+                    <img src="logo.png" alt="Logo Keperawatan Anak" class="logo-image">
+                </div>
+                <span>FAKTA ATAU MITOS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kuis.html">Kuis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Website</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentangkami.html">Tentang Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="welcome-content">
+                        <p class="welcome-subtitle">Halo, selamat datang</p>
+                        <h1 class="welcome-title">Bongkar mitos, temukan kebenaran tentang perawatan bayi</h1>
+                        <p class="welcome-text">Yuk, pelajari sekarang</p>
+                        <button class="btn btn-welcome" onclick="scrollToHome()">Mulai</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="welcome-image-wrapper">
+                        <img src="family.jpg" alt="Happy Family" class="welcome-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Selamat Datang di Fakta atau Mitos: Perawatan Bayi Baru Lahir</h2>
+                <p class="lead">Temukan fakta dan mitos seputar perawatan anak yang perlu Anda ketahui</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Card 1: Perawatan Bayi -->
+                <div class="col-md-4">
+                    <div class="card card-custom">
+                        <div class="baby-image card-image d-flex align-items-center justify-content-center">
+                            <i class="fas fa-baby" style="font-size: 6rem; color: white;"></i>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="mb-3">Perawatan Bayi</h4>
+                            <p class="text-muted mb-4">Pelajari cara merawat bayi dengan benar dan aman</p>
+                            <button class="btn btn-custom" onclick="goToSection('perawatan')">Perawatan Bayi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Mitos atau Fakta -->
+                <div class="col-md-4">
+                    <div class="card card-custom">
+                        <div class="question-image card-image d-flex align-items-center justify-content-center">
+                            <i class="fas fa-question" style="font-size: 6rem; color: white;"></i>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="mb-3">Mitos atau Fakta</h4>
+                            <p class="text-muted mb-4">Ketahui kebenaran tentang mitos kesehatan anak</p>
+                            <button class="btn btn-custom" onclick="goToSection('mitos')">Mitos atau Fakta</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kuis -->
+                <div class="col-md-4">
+                    <div class="card card-custom">
+                        <div class="quiz-image card-image d-flex align-items-center justify-content-center">
+                            <i class="fas fa-gamepad" style="font-size: 6rem; color: white;"></i>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="mb-3">Kuis Interaktif</h4>
+                            <p class="text-muted mb-4">Uji pengetahuan Anda tentang kesehatan anak</p>
+                            <a href="kuis.html" class="btn btn-custom">Kuis</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section id="kalkulator-section" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card card-custom">
+                    <div class="card-body-custom text-center">
+                        <div class="mb-3" style="font-size: 4rem;">📊</div>
+                        <h4 class="mb-3">Kalkulator Tumbuh Kembang</h4>
+                        <p class="text-muted mb-4">Cek apakah berat dan tinggi badan bayi Anda sesuai dengan standar WHO</p>
+                        <a href="kalkulator.html" class="btn btn-custom">
+                            <i class="fas fa-calculator"></i> Buka Kalkulator
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Content Sections (placeholders) -->
+    <section id="perawatan" class="py-5" style="display: none; background-color: var(--light-pink);">
+  <div class="container">
+    <div class="section-title text-center mb-4">
+      <h2 style="color: var(--dark-pink); font-weight: 700;">Perawatan Bayi</h2>
+    </div>
+
+    <!-- Carousel Start -->
+    <div id="carouselPerawatan" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- ✅ SLIDE 1 -->
+        <div class="carousel-item active">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <img src="https://images.unsplash.com/photo-1504151932400-72d4384f04b3" 
+                   class="d-block w-100 rounded-4 shadow" 
+                   alt="Perawatan Bayi">
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+              <div class="p-4 rounded-4" style="background-color: white; color: var(--text-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h4 class="fw-bold text-center mb-3" style="color: var(--magenta);">Definisi</h4>
+                <p style="text-align: justify; color: var(--dark-pink);">
+                  Perawatan bayi adalah serangkaian tindakan dan upaya yang dilakukan untuk menjaga kebersihan, 
+                  kesehatan, kenyamanan, serta memenuhi kebutuhan dasar bayi sejak lahir hingga usia 12 bulan. 
+                  Perawatan ini mencakup aspek fisik, psikologis, dan sosial, sehingga bayi dapat tumbuh dan 
+                  berkembang secara optimal.
+                </p>
+                <h4 class="fw-bold text-center mb-3" style="color: var(--magenta);">Tujuan</h4>
+                <ul style="color: var(--dark-pink);">
+                  <li>Menjaga kebersihan dan kesehatan agar bayi terhindar dari infeksi dan penyakit.</li>
+                  <li>Memenuhi kebutuhan nutrisi melalui ASI eksklusif dan MP-ASI sesuai usia.</li>
+                  <li>Memberikan rasa nyaman dan kasih sayang untuk memperkuat ikatan emosional.</li>
+                  <li>Mencegah penyakit melalui imunisasi dan pemantauan kesehatan rutin.</li>
+                  <li>Mendukung tumbuh kembang bayi dengan stimulasi sesuai tahapan usia.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ SLIDE 2 -->
+        <div class="carousel-item">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h3 class="text-center mb-4" style="color: var(--magenta); font-weight: 700;">Hal Penting Dalam Merawat Bayi</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Kebersihan (Hygiene)</h6>
+                    <p style="font-size: 0.9rem;">Menjaga kebersihan tubuh, pakaian, tempat tidur, dan peralatan bayi serta mencuci tangan sebelum dan sesudah menyentuh bayi untuk mencegah infeksi.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Keamanan (Safety)</h6>
+                    <p style="font-size: 0.9rem;">Memegang bayi dengan hati-hati, menjaga posisi tidur telentang, dan menjauhkan benda berbahaya dari jangkauan bayi.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Kenyamanan (Comfort)</h6>
+                    <p style="font-size: 0.9rem;">Menciptakan lingkungan tenang dengan suhu ruangan sesuai, serta memberikan sentuhan lembut dan kasih sayang agar bayi merasa aman.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Nutrisi (Nutrition)</h6>
+                    <p style="font-size: 0.9rem;">Memberikan ASI eksklusif hingga usia 6 bulan, menyusui cukup sering, dan melanjutkan dengan MP-ASI bergizi seimbang.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Pencegahan Penyakit (Prevention)</h6>
+                    <p style="font-size: 0.9rem;">Melakukan imunisasi, pemeriksaan kesehatan rutin, dan mengenali tanda bahaya seperti demam atau sulit bernapas.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink); color: var(--text-dark);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Stimulasi Tumbuh Kembang</h6>
+                    <p style="font-size: 0.9rem;">Memberikan stimulasi sesuai usia seperti berbicara, bermain, dan tummy time untuk mendukung perkembangan motorik dan kognitif bayi.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <img src="babycare.jpg" 
+                   class="d-block w-100 rounded-4 shadow" 
+                   alt="Perawatan Bayi 2">
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ SLIDE 3 -->
+        <div class="carousel-item">
+          <div class="row align-items-center">
+            <div class="col-md-12">
+              <h3 class="text-center mb-4" style="color: var(--magenta); font-weight: 700;">Perawatan Harian Bayi</h3>
+              <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Perawatan Kebersihan</h6>
+                    <p style="font-size: 0.9rem;">Menjaga kebersihan tubuh, kulit, mulut, dan lingkungan bayi agar terhindar dari infeksi.</p>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Perawatan Tali Pusat</h6>
+                    <p style="font-size: 0.9rem;">Menjaga tali pusat tetap kering dan bersih tanpa penggunaan bahan tradisional serta memeriksa bila muncul tanda infeksi.</p>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Pemenuhan Nutrisi</h6>
+                    <p style="font-size: 0.9rem;">Memberikan ASI eksklusif selama 6 bulan dan melanjutkan dengan MP-ASI bergizi seimbang sambil memantau pertumbuhan bayi.</p>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Perawatan Tidur</h6>
+                    <p style="font-size: 0.9rem;">Menidurkan bayi telentang, menjaga suhu ruangan 26–28°C, dan menyesuaikan waktu tidur sesuai usia.</p>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Pencegahan Penyakit</h6>
+                    <p style="font-size: 0.9rem;">Melakukan imunisasi sesuai jadwal dan mengenali tanda bahaya seperti demam tinggi atau sesak napas.</p>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                  <div class="p-3 rounded-4" style="background-color: var(--primary-pink);">
+                    <h6 class="fw-bold" style="color: var(--magenta);">Kasih Sayang & Ikatan Emosional</h6>
+                    <p style="font-size: 0.9rem;">Melakukan IMD, skin-to-skin contact, serta memberikan pelukan dan perhatian untuk memperkuat ikatan emosional.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ✅ Controls (Bottom Center) -->
+      <div class="text-center mt-4">
+        <button class="btn" type="button" data-bs-target="#carouselPerawatan" data-bs-slide="prev"
+          style="background-color: var(--primary-pink); color: white; border-radius: 20px; padding: 8px 24px; margin-right: 10px;">
+          ← Back
+        </button>
+        <button class="btn" type="button" data-bs-target="#carouselPerawatan" data-bs-slide="next"
+          style="background-color: var(--magenta); color: white; border-radius: 20px; padding: 8px 24px;">
+          Next →
+        </button>
+      </div>
+    </div>
+    <!-- Carousel End -->
+  </div>
+</section>
+
+
+
+    <section id="mitos" class="py-5" style="display: none; background-color: var(--light-pink);">
+  <div class="container">
+    <div class="section-title text-center mb-4">
+      <h2 style="color: var(--magenta); font-weight: 700;">Mitos atau Fakta</h2>
+    </div>
+
+    <div id="mitosCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="false">
+      <div class="carousel-inner">
+
+        <!-- Slide 1: Pemberian Bedong -->
+        <div class="carousel-item active">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-5 text-center mb-4 mb-md-0">
+              <img src="bedong.jpg" 
+                   class="img-fluid rounded-4 shadow-sm" alt="Bayi dibedong">
+            </div>
+            <div class="col-md-6">
+              <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Pemberian Bedong</h4>
+              <p style="color: var(--text-dark);">
+                <strong>Mitos:</strong> Bayi harus selalu dibedong ketat supaya tidur lebih nyenyak, tubuh tetap hangat, dan kakinya tidak tumbuh bengkok (“O”). Semakin kuat bedong, semakin bagus untuk kesehatan dan bentuk tubuh bayi.
+              </p>
+              <p style="color: var(--text-dark);">
+                <strong>Fakta:</strong> Bedong bertujuan memberi rasa hangat dan nyaman, bukan untuk membentuk kaki bayi. Posisi kaki “O” normal pada bayi. Namun, bedong terlalu ketat bisa mengganggu pernapasan, membatasi gerakan panggul, dan meningkatkan risiko kepanasan (SIDS).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Perawatan Tali Pusat -->
+        <div class="carousel-item">
+          <div class="row align-items-center justify-content-center flex-md-row-reverse">
+            <div class="col-md-5 text-center mb-4 mb-md-0">
+              <img src="tali.jpeg"
+                   class="img-fluid rounded-4 shadow-sm" alt="Perawatan tali pusat">
+            </div>
+            <div class="col-md-6">
+              <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Perawatan Tali Pusat</h4>
+              <p style="color: var(--text-dark);">
+                <strong>Mitos:</strong> Tali pusat harus diberi ramuan tradisional, bedak, atau koin agar cepat puput dan pusar tidak menonjol.
+              </p>
+              <p style="color: var(--text-dark);">
+                <strong>Fakta:</strong> Tali pusat sebaiknya dijaga agar tetap kering dan bersih tanpa diberi ramuan atau bahan apa pun. Pemberian bahan tradisional justru dapat menyebabkan infeksi. Biarkan tali pusat terlepas sendiri secara alami.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Pemakaian Gurita -->
+        <div class="carousel-item">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-5 text-center mb-4 mb-md-0">
+              <img src="gurita.jpeg"
+                   class="img-fluid rounded-4 shadow-sm" alt="Pemakaian gurita bayi">
+            </div>
+            <div class="col-md-6">
+              <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Pemakaian Gurita</h4>
+              <p style="color: var(--text-dark);">
+                <strong>Mitos:</strong> Bayi harus selalu dipakaikan gurita supaya perutnya tidak buncit, pusarnya masuk ke dalam, serta tubuhnya tetap hangat. Jika tidak memakai gurita, bayi bisa kedinginan dan pusarnya bisa menonjol.
+              </p>
+              <p style="color: var(--text-dark);">
+                <strong>Fakta:</strong> Pemakaian gurita tidak mencegah perut buncit atau pusar bodong, karena bentuk pusar ditentukan oleh penyembuhan tali pusat. Gurita yang ketat dapat mengganggu pernapasan bayi. Untuk menjaga kehangatan, cukup pakaian lembut, selimut, atau bedong. WHO dan IDAI tidak merekomendasikan penggunaan gurita rutin karena risikonya lebih besar daripada manfaatnya.
+              </p>
+            </div>
+          </div>
+        </div>
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center flex-md-row-reverse">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="mandi.jpg" class="img-fluid rounded-4 shadow-sm" alt="Memandikan bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Memandikan Bayi Sesudah 40 Hari</h4>
+      <p><strong>Mitos:</strong> Bayi sebaiknya tidak dimandikan sampai usia 40 hari karena dianggap masih rentan.</p>
+      <p><strong>Fakta:</strong> Tidak ada bukti ilmiah bahwa bayi harus dimandikan setelah 40 hari. Bayi boleh dimandikan sejak kondisi stabil, biasanya hari ke-2 atau ke-3. WHO menyarankan menunda mandi pertama minimal 24 jam untuk menjaga suhu tubuh dan penyerapan vernix.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 5: Makan Pisang Sejak Usia 2–3 Bulan -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="pisang.jpg" class="img-fluid rounded-4 shadow-sm" alt="Bayi makan pisang">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Makan Pisang Sejak Usia 2–3 Bulan</h4>
+      <p><strong>Mitos:</strong> Bayi lebih cepat kenyang dan sehat jika diberi pisang sejak usia 2–3 bulan.</p>
+      <p><strong>Fakta:</strong> WHO dan IDAI merekomendasikan ASI eksklusif hingga usia 6 bulan tanpa tambahan makanan lain. Pisang baru aman diberikan setelah bayi berusia 6 bulan saat mulai MPASI.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 6: Menggendong Bayi Terlalu Sering Membuat Manja -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center flex-md-row-reverse">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="gendong.jpg" class="img-fluid rounded-4 shadow-sm" alt="Menggendong bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Menggendong Bayi Terlalu Sering Membuat Bayi Manja</h4>
+      <p><strong>Mitos:</strong> Jika bayi sering digendong saat menangis, nanti jadi manja, bau tangan.</p>
+      <p><strong>Fakta:</strong> Menangis adalah cara bayi berkomunikasi. Menggendong tidak membuat manja, justru menenangkan dan memperkuat ikatan emosional.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 7: Air Tajin Lebih Baik dari ASI -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="airtajin.jpg" class="img-fluid rounded-4 shadow-sm" alt="Air tajin bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Air Tajin Lebih Baik dari Air ASI</h4>
+      <p><strong>Mitos:</strong> Banyak orang tua percaya bahwa memberikan air tajin sejak dini lebih baik.</p>
+      <p><strong>Fakta:</strong> Air tajin tidak memiliki nutrisi penting bagi bayi. ASI jauh lebih unggul karena mengandung zat pelindung bagi pertumbuhan dan kekebalan bayi.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 8: Pijat Kepala Bayi Supaya Tidak Peyang -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center flex-md-row-reverse">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="pijat.jpg" class="img-fluid rounded-4 shadow-sm" alt="Pijat kepala bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Pijat Kepala Bayi Supaya Tidak Peyang</h4>
+      <p><strong>Mitos:</strong> Jika kepala bayi terlihat agak peyang, maka harus sering dipijat agar bentuknya bulat.</p>
+      <p><strong>Fakta:</strong> Bentuk kepala bayi bisa berubah karena tulang tengkorak masih lunak. Solusinya bukan pijat, melainkan mengubah posisi tidur dan memberi tummy time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 9: Mencukur Rambut Bayi Membuat Rambut Lebat -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="cukur.jpg" class="img-fluid rounded-4 shadow-sm" alt="Cukur rambut bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Mencukur Rambut Bayi Membuat Rambut Lebat</h4>
+      <p><strong>Mitos:</strong> Mencukur rambut bayi sampai gundul akan membuat rambutnya lebih lebat dan tebal.</p>
+      <p><strong>Fakta:</strong> Pertumbuhan rambut dipengaruhi genetik dan hormon, bukan frekuensi mencukur. Manfaat mencukur lebih ke kebersihan, bukan menebalkan rambut.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SLIDE 10: Penggunaan Bedak -->
+<div class="carousel-item">
+  <div class="row align-items-center justify-content-center flex-md-row-reverse">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <img src="bedak.jpeg" class="img-fluid rounded-4 shadow-sm" alt="Penggunaan bedak bayi">
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-3" style="color: var(--magenta); font-weight: 600;">Penggunaan Bedak</h4>
+      <p><strong>Mitos:</strong> Bedak penting untuk perawatan bayi agar kulit halus dan tidak lecet.</p>
+      <p><strong>Fakta:</strong> Secara medis, penggunaan bedak tidak disarankan karena partikelnya bisa terhirup dan mengganggu pernapasan bayi. Gunakan pelembap lembut tanpa bedak.</p>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-custom" type="button" data-bs-target="#mitosCarousel" data-bs-slide="prev">Back</button>
+        <button class="btn btn-custom" type="button" data-bs-target="#mitosCarousel" data-bs-slide="next">Next</button>
+      </div>
+    </div>
+  </div>
+
+    <section id="kuis" class="py-5" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kuis Interaktif</h2>
+            </div>
+            <div class="card card-custom p-4">
+                <p>Kuis interaktif akan ditampilkan di sini...</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; Kelompok 11 Kelas RPL Poltekkes Kemenkes Semarang
+</p>
+            <p class="mb-0"><i class="fas fa-heart"></i> Dibuat dengan cinta untuk kesehatan anak Indonesia</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
